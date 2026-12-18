@@ -1,0 +1,15 @@
+# Cloudflare Pages response headers.
+# Bluetooth and camera only work on this site's own pages (the tracker and
+# green load in same-origin frames). Inline <script>/<style> is used by the
+# green and tracker pages, so 'unsafe-inline' is needed there.
+/*
+  Permissions-Policy: bluetooth=(self), camera=(self), screen-wake-lock=(self), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' ws: wss:; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+/css/*
+  Cache-Control: public, max-age=0, must-revalidate

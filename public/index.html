@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Control the putting-green actuators over Bluetooth, see board stats, and track putts with the camera.">
+  <meta name="theme-color" content="#4B966A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Green Control">
+  <title>Green Control</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="on-control">
+<div class="shell">
+  <main>
+    <!-- Control -->
+    <section id="page-control" class="page control" aria-label="Control">
+      <div class="topbar">
+        <button id="mute" class="icon-btn" type="button" title="Mute speaker" aria-label="Mute speaker" disabled></button>
+        <div id="lock" class="lock-pill" role="status"></div>
+        <button id="bt" class="icon-btn bt" type="button"></button>
+      </div>
+      <div class="green-frame">
+        <iframe id="green" src="green/index.html" title="Putting green"></iframe>
+      </div>
+      <div id="rows" class="rows"></div>
+      <div class="actions">
+        <button id="miss" class="action" type="button" title="Score the current putt as a miss." data-icon="close" disabled><span>MISS</span></button>
+        <button id="reset" class="action" type="button" title="Clear the current putt and unlock actuators." data-icon="restart_alt" disabled><span>RESET</span></button>
+        <button id="flatten" class="action" type="button" title="Retract every actuator all the way, one at a time." data-icon="vertical_align_bottom" disabled><span>FLATTEN</span></button>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="page-stats" class="page stats" aria-label="Stats" hidden>
+      <div class="card connection">
+        <span id="conn-icon" class="conn-icon" data-icon="bluetooth"></span>
+        <span class="conn-name">PSoC 6</span>
+        <span id="conn-pill" class="pill">Disconnected</span>
+      </div>
+      <p id="ble-note" class="ble-note" hidden></p>
+      <div class="card telemetry">
+        <h2>Board status</h2>
+        <p id="board-sub" class="muted">Connect to ECE453 Main to read the current board status.</p>
+        <div class="stat-row">
+          <div class="stat"><small>SENSOR</small><b id="st-sensor">—</b></div>
+        </div>
+        <h2 class="gap">Putt stats</h2>
+        <div class="stat-row">
+          <div class="stat"><small>PUTTS</small><b id="st-putts">—</b></div>
+          <div class="stat"><small>MAKES</small><b id="st-makes">—</b></div>
+          <div class="stat"><small>MISSES</small><b id="st-misses">—</b></div>
+          <div class="stat"><small>MAKE %</small><b id="st-pct">—</b></div>
+        </div>
+        <p id="st-dispense" class="muted dispense" hidden></p>
+      </div>
+      <div class="reset-stats-row">
+        <button id="reset-stats" class="outlined danger" type="button" data-icon="delete_sweep" disabled><span>Reset stats</span></button>
+      </div>
+      <h2 class="section">Actuators</h2>
+      <div id="actuator-cards"></div>
+    </section>
+
+    <!-- Replay Putt: the camera tracker is only loaded while this tab is open. -->
+    <section id="page-replay" class="page replay" aria-label="Replay Putt" hidden></section>
+  </main>
+
+  <nav class="navbar" aria-label="Pages">
+    <button class="dest" data-page="0" type="button" aria-current="page"><span class="ind" data-icon="tune"></span><span class="lbl">Control</span></button>
+    <button class="dest" data-page="1" type="button"><span class="ind" data-icon="query_stats"></span><span class="lbl">Stats</span></button>
+    <button class="dest" data-page="2" type="button"><span class="ind" data-icon="slow_motion_video"></span><span class="lbl">Replay Putt</span></button>
+  </nav>
+</div>
+
+<div id="snackbar" class="snackbar" role="status" aria-live="polite" hidden></div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-body"></p>
+    <div class="dialog-actions">
+      <button id="dialog-cancel" value="cancel" type="submit"></button>
+      <button id="dialog-ok" value="ok" type="submit"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
